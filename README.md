@@ -6,7 +6,7 @@
 
 A privacy-first, bilingual (English and Arabic) browser-based tool for comparing and analyzing Blogger XML theme versions. It organizes detected changes across Blogger structures, HTML markup, CSS, and JavaScript instead of presenting only raw line differences.
 
-**Version:** 1.0.0  
+**Development branch:** v1.1.0 (preview)  
 **License:** MIT  
 **Processing:** Local in the browser — theme files are not uploaded to a server.
 
@@ -18,6 +18,10 @@ A privacy-first, bilingual (English and Arabic) browser-based tool for comparing
 - Validate XML parsing and the expected Blogger theme document root.
 - Inspect widgets, sections, includables, include calls, HTML markup, CSS blocks, JavaScript blocks, and selected Blogger data/settings.
 - Classify changes as **Added**, **Deleted**, **Modified**, or heuristically **Moved**.
+- Inspect changed HTML attributes and CSS declarations as individual properties.
+- Review grouped nested HTML changes and line-level code differences.
+- Copy original/updated snippets and element paths directly from each result.
+- See the most common change type, including tied results.
 - Review original and updated snippets for detected changes.
 - Filter by change type and theme area, and search visible results.
 - Export the complete comparison as HTML or JSON.
@@ -68,7 +72,7 @@ The tool does not execute scripts or evaluate Blogger expressions. Impact notes 
 
 - Matching is strongest when identifiers remain stable between theme versions.
 - Some unkeyed HTML changes may appear as additions/deletions when surrounding markup is rearranged.
-- CSS and JavaScript are compared as complete style and script blocks, not parsed into rules, functions, or syntax trees.
+- CSS declarations are additionally parsed into simple selector/property records; complex nested at-rules and advanced CSS syntax are not fully parsed. JavaScript is still compared as complete script blocks.
 - Blogger expressions and runtime dependencies are not evaluated.
 - Impact notes cannot predict every visual or runtime consequence.
 - No visual preview of either theme is provided.
