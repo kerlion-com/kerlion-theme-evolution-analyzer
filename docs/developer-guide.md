@@ -2,11 +2,12 @@
 
 ## Architecture
 
-This is a static JavaScript ES module project. It has no build pipeline or package manager.
+This is a static JavaScript application with a standalone browser bundle. It has no build pipeline, package manager, or server requirement.
 
 | Module | Responsibility |
 | --- | --- |
-| `app.js` | File selection, interaction, rendering, filters, exports |
+| `app.js` | Modular source for file selection, interaction, rendering, filters, and exports |
+| `app-standalone.js` | Browser-ready bundle used by `index.html`; works from `file://` without ES module loading |
 | `xml-parser.js` | XML parsing and shared DOM helpers |
 | `blogger-analyzer.js` | Blogger structures and references |
 | `code-analyzer.js` | HTML elements and CSS/JavaScript blocks |
@@ -15,13 +16,14 @@ This is a static JavaScript ES module project. It has no build pipeline or packa
 
 ## Data flow
 
-1. The File API reads both selected files in the browser.
-2. DOMParser parses each file as XML.
-3. The parser checks the document root.
-4. Analyzer modules extract structured records.
-5. The comparison engine matches records and generates changes.
-6. The UI renders results and applies local filters.
-7. Export functions create downloadable report files.
+1. The standalone script loads with `defer`, including when the page is opened from `file://`.
+2. The File API reads both selected files in the browser.
+3. DOMParser parses each file as XML.
+4. The parser checks the document root.
+5. Analyzer modules extract structured records.
+6. The comparison engine matches records and generates changes.
+7. The UI renders results and applies local filters.
+8. Export functions create downloadable report files.
 
 ## Record model
 
