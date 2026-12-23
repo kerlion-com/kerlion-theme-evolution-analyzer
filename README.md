@@ -60,7 +60,7 @@ Move detection is heuristic: it pairs removed and added records in the same cate
 
 The tool does not execute scripts or evaluate Blogger expressions. Impact notes are review guidance, not runtime diagnostics and do not prove that a theme is broken or safe.
 
-## Privacy and safety
+## Attribution check\n\nThe page checks that the visible KERLION website credit link remains present and unchanged. If the check detects removal or alteration, it starts a 120-minute cooldown stored in that browser. This is a local deterrent only: because this is a public, client-side project, users can modify the source, disable JavaScript, or clear browser storage. It is not an enforceable access-control or anti-tampering system.\n\n## Privacy and safety
 
 - Files are read with the browser File API.
 - The application does not send theme content to a remote server.
