@@ -47,7 +47,7 @@ Prefer stable identifiers. Derived positional keys can be less reliable when sur
 4. Add the category to the filter ordering in `app.js`.
 5. Verify that the category appears in the UI and exported reports.
 
-## Security and privacy requirements
+## Attribution cooldown\n\nThe app checks the footer KERLION credit link and starts a local 120-minute cooldown if it is removed or changed. The expiry timestamp is stored in localStorage. This is intentionally described as a deterrent, not a security boundary: static client-side code cannot enforce a tamper-proof ban because the person running the copy controls its source and browser storage. A trusted server would be required for enforceable bans.\n\n## Security and privacy requirements
 
 - Treat theme files as untrusted data.
 - Escape dynamic values before rendering; never insert raw file content into HTML.
