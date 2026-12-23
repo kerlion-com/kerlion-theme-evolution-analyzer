@@ -1,0 +1,6 @@
+const PARSER_ERROR_NS = "http://www.mozilla.org/newlayout/xml/parsererror.xml";
+export function parseThemeXml(source,label="Theme"){if(typeof source!=="string"||!source.trim())throw new Error(label+" is empty.");const doc=new DOMParser().parseFromString(source,"application/xml");const errors=[...doc.getElementsByTagNameNS(PARSER_ERROR_NS,"parsererror"),...doc.getElementsByTagName("parsererror")];if(errors.length)throw new Error(label+" is not valid XML. "+(errors[0].textContent||"").trim().slice(0,240));if(!doc.documentElement||doc.documentElement.localName.toLowerCase()!=="html")throw new Error(label+" does not have the <html> document root expected for a Blogger theme.");return doc;}
+export const localName=node=>node?.localName||node?.nodeName||"";
+export const normalizedText=value=>String(value??"").replace(/\s+/g," ").trim();
+export const serializeNode=node=>node?new XMLSerializer().serializeToString(node):"";
+export function stableAttributes(element,ignored=[]){return [...(element?.attributes||[])].filter(a=>!ignored.includes(a.name)).map(a=>[a.name,normalizedText(a.value)]).sort(([a],[b])=>a.localeCompare(b));}
