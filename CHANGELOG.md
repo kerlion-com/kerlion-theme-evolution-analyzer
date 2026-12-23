@@ -14,7 +14,7 @@ All notable project changes are documented here.
 - Extended HTML and JSON reports with structured details.
 
 ### Improved
-- More stable HTML matching using IDs, names, classes, and positional fallback.
+- More stable HTML matching using IDs, names, and positional fallback.
 - Moved classification when matching content appears at a different path.
 - Standalone bundle regeneration for direct local browser use.
 
