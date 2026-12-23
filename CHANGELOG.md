@@ -2,7 +2,7 @@
 
 All notable project changes are documented here.
 
-## [Unreleased] — v1.1.0 preview
+## [1.1.0] - 2026-12-23
 
 ### Added
 - Structured HTML attribute and text-change details.
