@@ -1,0 +1,14 @@
+import{localName,normalizedText,serializeNode,stableAttributes}from"./xml-parser.js";
+const B="http://www.google.com/2005/gml/b",D="http://www.google.com/2005/gml/data",W="http://www.google.com/2005/gml/widget";
+const all=(doc,pred)=>[...doc.getElementsByTagName("*")].filter(pred);
+const attr=(el,n)=>el?.getAttribute(n)??"";
+const bAttr=(el,n)=>el?.getAttributeNS(B,n)||attr(el,"b:"+n)||attr(el,n);
+const wAttr=(el,n)=>el?.getAttributeNS(W,n)||attr(el,"w:"+n)||attr(el,n);
+function path(el){const parts=[];for(let n=el;n&&n.nodeType===1&&parts.length<12;n=n.parentElement){const id=attr(n,"id");parts.unshift(id?localName(n)+"#"+id:localName(n));}return"/"+parts.join("/");}
+function rec(key,label,category,el,payload,source){return{key,label,category,source,path:path(el),fingerprint:JSON.stringify(payload),snippet:serializeNode(el).slice(0,1400)};}
+function widgets(doc){return all(doc,e=>localName(e)==="widget").map((e,i)=>{const id=wAttr(e,"id"),type=wAttr(e,"type"),key=id||"widget-without-id-"+i;return rec(key,(type||"Widget")+(id?" · "+id:""),"Widgets",e,{id,type,attributes:stableAttributes(e,["id"]),markup:serializeNode(e)},"Blogger widget");});}
+function sections(doc){return all(doc,e=>localName(e)==="section"&&(e.namespaceURI===B||e.prefix==="b"||e.nodeName==="b:section")).map((e,i)=>{const id=bAttr(e,"id"),key=id||"section-without-id-"+i;const widgetsInside=all(e,c=>localName(c)==="widget").map(c=>wAttr(c,"id")).sort();return rec(key,"Section · "+(id||"unnamed"),"Sections",e,{id,attributes:stableAttributes(e,["id"]),widgetIds:widgetsInside},"Blogger section");});}
+function includables(doc){return all(doc,e=>localName(e)==="includable").map((e,i)=>{const id=bAttr(e,"id"),p=e.parentElement,wid=p&&localName(p)==="widget"?wAttr(p,"id"):"",key=(wid||"global")+"::"+(id||"includable-"+i);return rec(key,"Includable · "+(id||"unnamed"),"Includables",e,{id,widgetId:wid,attributes:stableAttributes(e,["id"]),markup:serializeNode(e)},"Blogger includable");});}
+function includes(doc){return all(doc,e=>localName(e)==="include").map((e,i)=>{const name=bAttr(e,"name"),data=bAttr(e,"data"),key=[path(e.parentElement),name,data,i].join("::");return rec(key,"Include call · "+(name||"unnamed"),"Include calls",e,{name,data,attributes:stableAttributes(e),parent:path(e.parentElement)},"Blogger include reference");});}
+function settings(doc){return all(doc,e=>e.namespaceURI===D||(e.prefix==="data")||(e.prefix==="b"&&["skin","template-skin"].includes(localName(e)))).map((e,i)=>{const key=(e.namespaceURI===D?"data:":"blogger:")+localName(e)+":"+(attr(e,"name")||attr(e,"id")||i);return rec(key,"Blogger data · "+localName(e),"Blogger data",e,{name:localName(e),attributes:stableAttributes(e),text:normalizedText(e.textContent),markup:serializeNode(e)},"Blogger data or setting");});}
+export function analyzeBloggerStructure(doc){return[...widgets(doc),...sections(doc),...includables(doc),...includes(doc),...settings(doc)];}
