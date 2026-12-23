@@ -34,6 +34,7 @@ The app uses a standalone JavaScript bundle and does not require a local server 
 │   ├── css/style.css
 │   └── js/
 │       ├── app.js
+│       ├── app-standalone.js
 │       ├── blogger-analyzer.js
 │       ├── code-analyzer.js
 │       ├── comparison-engine.js
