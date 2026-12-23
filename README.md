@@ -1,5 +1,9 @@
 # KERLION Theme Evolution Analyzer
 
+<p align="center">
+  <img src="assets/kerlion-theme-evolution-analyzer.jpg" alt="KERLION Theme Evolution Analyzer — Blogger XML theme comparison and analysis tool" width="100%">
+</p>
+
 A privacy-first, bilingual (English and Arabic) browser-based tool for comparing and analyzing Blogger XML theme versions. It organizes detected changes across Blogger structures, HTML markup, CSS, and JavaScript instead of presenting only raw line differences.
 
 **Version:** 1.0.0  
