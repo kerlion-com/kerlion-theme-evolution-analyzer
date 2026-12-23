@@ -34,19 +34,19 @@ The application loads assets/js/app-standalone.js, a browser-ready bundle that a
 
 ## Project structure
 
-- index.html — application entry point.
-- assets/css/style.css — responsive interface styles.
-- assets/js/app-standalone.js — standalone browser build used by the page.
-- assets/js/app.js — modular application source.
-- assets/js/xml-parser.js — XML parsing helpers.
-- assets/js/blogger-analyzer.js — Blogger structure analysis.
-- assets/js/code-analyzer.js — HTML, CSS, and JavaScript block analysis.
-- assets/js/comparison-engine.js — matching and change classification.
-- assets/js/report-generator.js — HTML and JSON report generation.
-- docs/developer-guide.md — developer guide.
-- docs/architecture.md — architecture notes.
-- CHANGELOG.md — release history.
-- LICENSE — MIT License.
+- index.html - application entry point.
+- assets/css/style.css - responsive interface styles.
+- assets/js/app-standalone.js - standalone browser build used by the page.
+- assets/js/app.js - modular application source.
+- assets/js/xml-parser.js - XML parsing helpers.
+- assets/js/blogger-analyzer.js - Blogger structure analysis.
+- assets/js/code-analyzer.js - HTML, CSS, and JavaScript block analysis.
+- assets/js/comparison-engine.js - matching and change classification.
+- assets/js/report-generator.js - HTML and JSON report generation.
+- docs/developer-guide.md - developer guide.
+- docs/architecture.md - architecture notes.
+- CHANGELOG.md - release history.
+- LICENSE - MIT License.
 
 ## How comparison works
 
