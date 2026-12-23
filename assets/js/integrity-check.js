@@ -6,7 +6,6 @@ export async function verifyPublishedFiles(){
   if (!manifest || manifest.algorithm !== "SHA-256" || !Array.isArray(manifest.files)) {
     throw new Error("Invalid integrity manifest");
   }
-  const encoder = new TextEncoder();
   const failures = [];
   for (const entry of manifest.files) {
     if (!entry || typeof entry.path !== "string" || typeof entry.sha256 !== "string") {
