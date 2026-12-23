@@ -41,6 +41,14 @@ This is a static JavaScript application with a standalone browser bundle. It has
 
 Prefer stable identifiers. Derived positional keys can be less reliable when surrounding markup changes.
 
+## Smart comparison details
+
+- HTML records include normalized attributes, direct text, child element names, and stable identity keys when an ID, name, or class is available.
+- Simple CSS selector blocks are parsed into declaration records. Complex CSS syntax and nested at-rules are outside the current parser scope.
+- Modified HTML and CSS records can include structured `details` objects for property-level changes.
+- The UI provides copy actions for code snippets and paths, highlighted old/new lines, and a most-common change summary.
+- The standalone bundle must be regenerated from the source modules after source changes so direct `file://` execution stays in sync.
+
 ## Adding a category
 
 1. Add a collector to the appropriate analyzer module.
