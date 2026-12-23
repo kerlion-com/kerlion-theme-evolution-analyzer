@@ -15,6 +15,13 @@ This repository compares two Blogger theme versions and organizes detected diffe
 - JavaScript
 - Blogger data and selected settings
 
+## Structured comparison
+
+- HTML records capture attributes, direct text, child tags, and a key derived from ID, name, class, or fallback position.
+- CSS rules are extracted for simple `selector { declarations }` blocks and compared by property.
+- Related nested HTML modifications can be grouped when their DOM paths are ancestor/descendant paths.
+- The most-common category is calculated from final classified changes; ties are retained.
+
 ## Classification
 
 - **Added:** a record appears only in the updated theme.
