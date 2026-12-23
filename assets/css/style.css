@@ -25,3 +25,43 @@
   .change-toggle{font-size:13px;padding:8px 7px}
   .code-side pre{font-size:13px}
 }
+
+
+/* v1.1 smart comparison details */
+.most-common{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding:14px 16px;background:#101d30;border:1px solid #2c3f5a;border-radius:10px}
+.most-common>span{font-size:13px;color:#afc0d7;font-weight:700}
+.most-common-list{display:flex;gap:8px;flex-wrap:wrap}
+.most-common-item{display:flex;align-items:center;gap:10px;border:1px solid #3a5275;background:#192b45;border-radius:8px;padding:7px 11px;font-size:12px}
+.most-common-item b{font-size:17px;color:#e8f0fb}
+.change-detail-area{border-top:1px solid var(--line);padding:15px}
+.property-details{margin-bottom:14px;padding:13px 14px;background:#101b2c;border:1px solid #2b3b52;border-radius:9px}
+.property-details>strong{display:block;margin-bottom:10px;font-size:13px;color:#d6e3f5}
+.property-table-wrap{max-width:100%;overflow:auto}
+.property-table{width:100%;border-collapse:collapse;font-size:12px}
+.property-table th,.property-table td{padding:9px 11px;border-bottom:1px solid #29384e;text-align:start;vertical-align:top}
+.property-table th{color:#aabbd1;font-size:11px}
+.property-table td{color:#d6e2f2}
+.property-table code,.property-details code{color:#bcd0ff;font:12px ui-monospace,Consolas,monospace}
+.value-old{color:#ff9aa1!important}.value-new{color:#7ce0b5!important}
+.property-details p{font-size:12px;line-height:1.7;color:#b7c7dc;margin:8px 0}
+.code-diff{gap:12px}
+.code-side{border:1px solid #2b3b52;border-radius:9px;background:#0e1929;overflow:hidden}
+.code-side+.code-side{border-left:1px solid #2b3b52}
+.code-side-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.code-side-head h4{margin:0}
+.copy-button,.copy-path-button{display:inline-flex;align-items:center;gap:6px;border:1px solid #3b5275;border-radius:6px;background:#1a2b46;color:#c4d8ff;font-size:11px;font-weight:700;padding:7px 9px;cursor:pointer}
+.copy-button:hover,.copy-path-button:hover{background:#263d60;border-color:#759cdb}
+.copy-path-button{margin-bottom:8px}
+.code-highlight{padding:12px!important;margin:0!important;background:#091321!important}
+.diff-line{display:block;min-height:1.55em;padding:0 5px;border-left:2px solid transparent}
+.diff-removed{background:#542630;color:#ffd0d3;border-left-color:#ff7c86}
+.diff-added{background:#164233;color:#c7f4df;border-left-color:#58d6a2}
+.group-note{font-size:11px;color:#9fb2cd;margin:10px 0 0}
+.nested-change{padding:10px;border:1px solid #2c3d55;border-radius:7px;margin-top:8px}
+.nested-change summary{cursor:pointer;color:#c9d9ef;font-size:12px}
+.nested-change pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1423;padding:10px;border-radius:6px;font-size:11px;color:#becde0}
+.copy-feedback{position:fixed;bottom:22px;left:50%;z-index:99;transform:translate(-50%,15px);padding:10px 16px;border:1px solid #3c6d60;border-radius:8px;background:#163b32;color:#c6f3df;font-size:12px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.copy-feedback.show{opacity:1;transform:translate(-50%,0)}
+html[dir="rtl"] .most-common,html[dir="rtl"] .most-common-list,html[dir="rtl"] .code-side-head{direction:rtl}
+html[dir="rtl"] .property-table th,html[dir="rtl"] .property-table td{text-align:right}
+@media(max-width:760px){.most-common{align-items:flex-start;flex-direction:column}.code-diff{grid-template-columns:1fr}.property-table{min-width:440px}.copy-button,.copy-path-button{font-size:12px;padding:8px 10px}}
