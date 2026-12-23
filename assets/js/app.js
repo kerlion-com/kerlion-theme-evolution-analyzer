@@ -39,12 +39,11 @@ const savedLanguage=(()=>{try{return localStorage.getItem("kerlion-theme-evoluti
 el.language.addEventListener("change",()=>{try{localStorage.setItem("kerlion-theme-evolution-language",currentLanguage);}catch{}});
 
 async function runIntegrityCheck(){
-  if(!crypto?.subtle){el.integrity.hidden=true;return;}
   try{
     const result=await verifyPublishedFiles();
     if(!result.valid){el.integrity.hidden=false;document.body.dataset.integrity="failed";}
   }catch{
-    // A missing/unavailable manifest is not proof of tampering; keep normal use available.
+    // Integrity verification is optional until a trusted manifest is published.
   }
 }
 runIntegrityCheck();
