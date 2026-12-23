@@ -6,7 +6,7 @@
 
 A privacy-first, bilingual (English and Arabic) browser-based tool for comparing and analyzing Blogger XML theme versions. It organizes detected changes across Blogger structures, HTML markup, CSS, and JavaScript instead of presenting only raw line differences.
 
-**Development branch:** v1.1.0 (preview)  
+**Latest release:** v1.1.0  
 **License:** MIT  
 **Processing:** Local in the browser — theme files are not uploaded to a server.
 
