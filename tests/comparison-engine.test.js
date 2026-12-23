@@ -60,6 +60,20 @@ results.push(test("HTML changes from separate nested nodes can be grouped", () =
   const result=compareAnalyses(before,after);
   assert(result.changes.some(x=>x.details?.kind==="group"),"expected grouped HTML changes");
 }));
+
+results.push(test("Unrelated sibling HTML changes are not grouped", () => {
+  const oldRecords = [
+    record("p#one","HTML markup",'{"tag":"p","attributes":[["class","a"]],"id":"one"}',"/html/body/div/p#one"),
+    record("p#two","HTML markup",'{"tag":"p","attributes":[["class","a"]],"id":"two"}',"/html/body/div/p#two")
+  ];
+  const newRecords = [
+    record("p#one","HTML markup",'{"tag":"p","attributes":[["class","b"]],"id":"one"}',"/html/body/div/p#one"),
+    record("p#two","HTML markup",'{"tag":"p","attributes":[["class","b"]],"id":"two"}',"/html/body/div/p#two")
+  ];
+  const result = compareAnalyses(oldRecords,newRecords);
+  assert(!result.changes.some(x=>x.details?.kind==="group"),"sibling changes should remain separate");
+}));
+
 const failed=results.filter(x=>!x.passed);
 if (typeof process!=="undefined" && process.stdout) {
   process.stdout.write(JSON.stringify({passed:results.length-failed.length,failed:failed.length,results},null,2)+"\n");
