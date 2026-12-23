@@ -17,7 +17,7 @@ This repository compares two Blogger theme versions and organizes detected diffe
 
 ## Structured comparison
 
-- HTML records capture attributes, direct text, child tags, and a key derived from ID, name, class, or fallback position.
+- HTML records capture attributes, direct text, child tags, and an identity key derived from the element tag plus ID, then tag plus name, then parent path plus sibling position among elements with the same tag. The class attribute is not used to build the identity key.
 - CSS rules are extracted for simple `selector { declarations }` blocks and compared by property.
 - Related nested HTML modifications can be grouped when their DOM paths are ancestor/descendant paths.
 - The most-common category is calculated from final classified changes; ties are retained.
