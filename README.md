@@ -1,13 +1,16 @@
 # KERLION Theme Evolution Analyzer
 
-A privacy-first, browser-based tool for comparing and analyzing Blogger XML theme versions. It organizes detected changes across Blogger structures, HTML markup, CSS, and JavaScript instead of presenting only raw line differences.
+A privacy-first, bilingual (English and Arabic) browser-based tool for comparing and analyzing Blogger XML theme versions. It organizes detected changes across Blogger structures, HTML markup, CSS, and JavaScript instead of presenting only raw line differences.
 
-**Status:** Initial MVP implementation  
+**Version:** 1.0.0  
+**License:** MIT  
 **Processing:** Local in the browser — theme files are not uploaded to a server.
 
 ## Features
 
 - Compare two Blogger XML theme files.
+- English and Arabic interface with automatic left-to-right and right-to-left layout direction.
+- Open and use the application directly from index.html, including from a local file:// path.
 - Validate XML parsing and the expected Blogger theme document root.
 - Inspect widgets, sections, includables, include calls, HTML markup, CSS blocks, JavaScript blocks, and selected Blogger data/settings.
 - Classify changes as **Added**, **Deleted**, **Modified**, or heuristically **Moved**.
@@ -19,33 +22,27 @@ A privacy-first, browser-based tool for comparing and analyzing Blogger XML them
 ## Run locally
 
 1. Download or clone this repository.
-2. Open `index.html` directly in a modern browser. The standalone JavaScript build supports opening the file from your computer (`file://`) without a local server.
+2. Open index.html in a modern browser. The standalone JavaScript build works directly from your computer without a local server.
 3. Select the original and updated Blogger XML files.
 4. Select **Compare themes** and review the results.
 
-The app uses a standalone JavaScript bundle and does not require a local server or module loader.
+The application loads assets/js/app-standalone.js, a browser-ready bundle that avoids ES module loading restrictions when opening the page through file://. The individual JavaScript modules remain in the repository as maintainable source files.
 
 ## Project structure
 
-```text
-.
-├── index.html
-├── assets/
-│   ├── css/style.css
-│   └── js/
-│       ├── app.js
-│       ├── app-standalone.js
-│       ├── blogger-analyzer.js
-│       ├── code-analyzer.js
-│       ├── comparison-engine.js
-│       ├── report-generator.js
-│       └── xml-parser.js
-├── docs/
-│   ├── architecture.md
-│   └── developer-guide.md
-├── CHANGELOG.md
-└── LICENSE
-```
+- index.html — application entry point.
+- assets/css/style.css — responsive interface styles.
+- assets/js/app-standalone.js — standalone browser build used by the page.
+- assets/js/app.js — modular application source.
+- assets/js/xml-parser.js — XML parsing helpers.
+- assets/js/blogger-analyzer.js — Blogger structure analysis.
+- assets/js/code-analyzer.js — HTML, CSS, and JavaScript block analysis.
+- assets/js/comparison-engine.js — matching and change classification.
+- assets/js/report-generator.js — HTML and JSON report generation.
+- docs/developer-guide.md — developer guide.
+- docs/architecture.md — architecture notes.
+- CHANGELOG.md — release history.
+- LICENSE — MIT License.
 
 ## How comparison works
 
@@ -67,18 +64,18 @@ The tool does not execute scripts or evaluate Blogger expressions. Impact notes 
 
 - Matching is strongest when identifiers remain stable between theme versions.
 - Some unkeyed HTML changes may appear as additions/deletions when surrounding markup is rearranged.
-- CSS and JavaScript are compared as complete `style` and `script` blocks, not parsed into rules, functions, or syntax trees.
+- CSS and JavaScript are compared as complete style and script blocks, not parsed into rules, functions, or syntax trees.
 - Blogger expressions and runtime dependencies are not evaluated.
 - Impact notes cannot predict every visual or runtime consequence.
 - No visual preview of either theme is provided.
 
 ## Browser support
 
-Use a current browser supporting ES modules, the File API, `DOMParser`, and `XMLSerializer`.
+Use a current browser with support for the File API, DOMParser, XMLSerializer, and modern JavaScript features.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See LICENSE.
 
 ## Project links
 
