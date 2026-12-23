@@ -19,17 +19,11 @@ A privacy-first, browser-based tool for comparing and analyzing Blogger XML them
 ## Run locally
 
 1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
+2. Open `index.html` directly in a modern browser. The standalone JavaScript build supports opening the file from your computer (`file://`) without a local server.
 3. Select the original and updated Blogger XML files.
 4. Select **Compare themes** and review the results.
 
-The app uses JavaScript ES modules. If your browser restricts module loading from `file://`, run a static server in the project folder:
-
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
+The app uses a standalone JavaScript bundle and does not require a local server or module loader.
 
 ## Project structure
 
