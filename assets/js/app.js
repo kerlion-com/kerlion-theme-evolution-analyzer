@@ -1,4 +1,5 @@
 import{parseThemeXml}from"./xml-parser.js";
+import{verifyPublishedFiles}from"./integrity-check.js";
 import{analyzeBloggerStructure}from"./blogger-analyzer.js";
 import{analyzeCode}from"./code-analyzer.js";
 import{compareAnalyses}from"./comparison-engine.js";
@@ -36,3 +37,14 @@ el.list.addEventListener("click",event=>{const button=event.target.closest(".cha
 el.html.addEventListener("click",()=>report&&downloadReport(report,"html"));el.json.addEventListener("click",()=>report&&downloadReport(report,"json"));
 const savedLanguage=(()=>{try{return localStorage.getItem("kerlion-theme-evolution-language")||"en";}catch{return"en";}})();setLanguage(savedLanguage==="ar"?"ar":"en");
 el.language.addEventListener("change",()=>{try{localStorage.setItem("kerlion-theme-evolution-language",currentLanguage);}catch{}});
+
+async function runIntegrityCheck(){
+  if(!crypto?.subtle){el.integrity.hidden=true;return;}
+  try{
+    const result=await verifyPublishedFiles();
+    if(!result.valid){el.integrity.hidden=false;document.body.dataset.integrity="failed";}
+  }catch{
+    // A missing/unavailable manifest is not proof of tampering; keep normal use available.
+  }
+}
+runIntegrityCheck();
