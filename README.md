@@ -54,7 +54,7 @@ The application loads assets/js/app-standalone.js, a browser-ready bundle that a
 
 ## How comparison works
 
-Each XML document is parsed into a browser DOM. Analyzer modules extract structured records with a category, key, fingerprint, location, and snippet. The comparison engine matches records and classifies differences.
+Each XML document is parsed into a browser DOM. Analyzer modules extract structured records with a category, key, fingerprint, location, and snippet. For HTML markup, the identity key uses the element tag and its id when present; otherwise it uses the tag and name when present; otherwise it falls back to the parent path and sibling position among elements with the same tag. The class attribute is not part of the identity key, but it remains in the normalized attributes used by the record fingerprint, so a class change can be reported as a modification when the record is matched. The comparison engine matches records and classifies differences.
 
 Move detection is heuristic: it pairs removed and added records in the same category when their fingerprints match. A move may not be recognized if content changes at the same time. Positional matching can also be ambiguous for repeated, unkeyed elements.
 
