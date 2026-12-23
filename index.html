@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Compare Blogger XML theme versions locally. Inspect structural, markup, CSS and JavaScript changes without uploading your themes.">
+<title>KERLION Theme Evolution Analyzer</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="./"><span class="brand-mark">K</span><span><strong>KERLION</strong><small>THEME EVOLUTION ANALYZER</small></span></a><div class="header-meta"><span class="privacy-dot"></span> Local processing <span class="version">MVP</span></div></header>
+<main id="main" class="page-shell">
+<section class="hero"><p class="eyebrow">BLOGGER XML · STRUCTURAL COMPARISON</p><h1>Understand what changed<br><span>between theme versions.</span></h1><p class="hero-copy">Compare two Blogger themes beyond line-by-line differences. Review structural changes, inspect code updates, and export a portable report — directly in your browser.</p></section>
+<section class="privacy-banner"><span class="privacy-icon" aria-hidden="true">▣</span><div><strong>Your theme files stay on your device.</strong><p>Files are read locally in this browser. No theme content is uploaded to a server.</p></div><span class="local-label">LOCAL ONLY</span></section>
+<section class="workspace panel"><div class="section-heading"><div><p class="eyebrow">01 / INPUT</p><h2>Choose theme versions</h2></div><span class="step-count">2 XML files required</span></div>
+<div class="file-grid">
+<label class="file-card" for="old-file"><span class="file-number">A</span><span class="file-title">Original theme</span><span class="file-description">The older version you want to compare from.</span><span class="file-picker">＋ Choose XML file</span><span class="file-name" id="old-file-name">No file selected</span><input id="old-file" type="file" accept=".xml,text/xml,application/xml"></label>
+<label class="file-card" for="new-file"><span class="file-number">B</span><span class="file-title">Updated theme</span><span class="file-description">The newer version you want to compare against.</span><span class="file-picker">＋ Choose XML file</span><span class="file-name" id="new-file-name">No file selected</span><input id="new-file" type="file" accept=".xml,text/xml,application/xml"></label>
+</div><div class="input-actions"><p id="input-status" class="inline-status" role="status">Select both XML files to begin.</p><button class="button button-primary" id="compare-button" type="button" disabled>Compare themes →</button></div></section>
+<section id="error-panel" class="error-panel" role="alert" hidden></section>
+<section id="results" hidden><div class="results-heading"><div><p class="eyebrow">02 / RESULTS</p><h2>Comparison overview</h2><p id="comparison-caption" class="muted"></p></div><div class="export-actions"><button class="button button-secondary" id="export-html" type="button">Download HTML report</button><button class="button button-secondary" id="export-json" type="button">Download JSON</button></div></div>
+<div class="summary-grid" id="summary-grid"></div><div class="overview-panel panel"><div class="panel-heading"><div><p class="eyebrow">CHANGE DISTRIBUTION</p><h3>What changed</h3></div><span id="total-changes" class="total-count"></span></div><div id="distribution" class="distribution"></div></div>
+<div class="results-layout"><aside class="filter-panel panel"><p class="eyebrow">FILTER RESULTS</p><h3>Change type</h3><div id="type-filters" class="filter-list"></div><div class="filter-divider"></div><h3>Theme area</h3><div id="category-filters" class="filter-list"></div><p class="filter-note">Filters only affect visible results, not the exported full report.</p></aside><div class="changes-panel"><div class="changes-heading"><div><h3>Detected changes</h3><p id="visible-count" class="muted"></p></div><label class="search-box">⌕ <input id="search-changes" type="search" placeholder="Search changes…" aria-label="Search changes"></label></div><div id="change-list" class="change-list" aria-live="polite"></div></div></div></section>
+<section class="method-note"><span class="note-icon">i</span><p><strong>Interpretation matters.</strong> The analyzer reports detected differences and cautious impact hints. It does not execute theme code, guarantee runtime behavior, or claim that every detected change is a problem.</p></section>
+</main><footer class="site-footer"><span>KERLION · Open-source developer tools</span><a href="https://www.kerlionvip.com" target="_blank" rel="noopener noreferrer">kerlionvip.com ↗</a></footer>
+<script type="module" src="assets/js/app.js"></script>
+</body></html>
